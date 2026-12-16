@@ -93,11 +93,18 @@ p{margin:0}
 .thumb.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
 .shot{position:relative;aspect-ratio:16/9;max-width:100%}
 .shot img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:contain;background:var(--lo);transition:opacity .2s}
-.shot img.ref{opacity:0}
-.shot.showref img.ref{opacity:1}
-.shot.showref img.res{opacity:0}
 .stamp{position:absolute;left:8px;bottom:8px;font:700 13px var(--pixel);line-height:1;color:var(--lo);background:var(--orange);padding:4px 6px}
-.shot.showref .stamp{background:var(--select);color:var(--white)}
+/* Before/after slider: the reference is clipped to the left of --pos, the result shows to the right */
+.compare{--pos:50%;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.compare img{pointer-events:none}
+.compare img.ref{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.compare .stamp{left:auto;right:8px}
+.compare .stamp.ref{left:8px;right:auto;background:var(--select);color:var(--white)}
+.compare .bar{position:absolute;top:2px;bottom:2px;left:var(--pos);width:2px;margin-left:-1px;background:var(--white);box-shadow:0 0 0 1px var(--lo);pointer-events:none}
+.compare .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:34px;height:28px;background:var(--orange);box-shadow:var(--bevel);display:grid;place-items:center;font:700 14px var(--pixel);color:var(--white);letter-spacing:2px}
+.compare input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.compare:has(input:focus-visible) .grip{outline:1px dotted var(--white);outline-offset:2px}
+.hint{font:400 14px var(--pixel);color:var(--hi)}
 .thumb-body p:not(.kind){font-size:14.5px;color:var(--ink-soft)}
 .refrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px}
 .refnote{font-size:12.5px;color:var(--ink-soft);font-style:italic}
@@ -206,19 +213,19 @@ p{margin:0}
       <div class="content">
         <h2>Miniaturas</h2>
         <p class="lede">Formato 16:9 pensado para leerse rápido en el feed. Personaje posado y renderizado en Blender; composición y retoque en Photoshop / Affinity Photo.</p>
-        <p class="lede">En las piezas basadas en arte existente, pulsa “Ver referencia” para comparar.</p>
+        <p class="lede">En las piezas basadas en arte existente, arrastra la barra sobre la imagen para compararla con la referencia.</p>
         <div class="thumbs">
 <article class="thumb wide">
-      <div class="sunken shot" id="th-disco"><img class="res" src="media/disco.jpg" alt="Miniatura: Dead as Disco" loading="lazy"><img class="ref" src="media/disco_ref.jpg" alt="Referencia: Arte oficial del juego" loading="lazy"><span class="stamp">RESULTADO</span></div>
-      <div class="thumb-body"><h3>Dead as Disco</h3><p class="kind">Miniatura · video de juego</p><p>Reinterpreté el arte oficial: reemplacé la calavera por mi personaje 3D, llevé el banner a 16:9 y reubiqué lentes y título manteniendo la paleta y el trama de puntos del original.</p><ul class="chips"><li>Blender</li><li>Photoshop / Affinity</li></ul><div class="refrow"><button type="button" class="btn98 refbtn" aria-pressed="false" data-target="th-disco">Ver referencia</button><span class="refnote">Arte oficial del juego</span></div></div>
+      <div class="sunken shot compare" id="th-disco"><img class="res" src="media/disco.jpg" alt="Miniatura: Dead as Disco" loading="lazy"><img class="ref" src="media/disco_ref.jpg" alt="Referencia: Arte oficial del juego" loading="lazy"><span class="stamp ref">REFERENCIA</span><span class="stamp">RESULTADO</span><span class="bar" aria-hidden="true"><span class="grip">&lt;&gt;</span></span><input type="range" min="0" max="100" value="50" aria-label="Comparar referencia y resultado"></div>
+      <div class="thumb-body"><h3>Dead as Disco</h3><p class="kind">Miniatura · video de juego</p><p>Reinterpreté el arte oficial: reemplacé la calavera por mi personaje 3D, llevé el banner a 16:9 y reubiqué lentes y título manteniendo la paleta y el trama de puntos del original.</p><ul class="chips"><li>Blender</li><li>Photoshop / Affinity</li></ul><div class="refrow"><span class="hint">Arrastra para comparar ·</span><span class="refnote">Arte oficial del juego</span></div></div>
     </article>
 <article class="thumb">
-      <div class="sunken shot" id="th-delta"><img class="res" src="media/delta.jpg" alt="Miniatura: Teorías de Deltarune" loading="lazy"><img class="ref" src="media/delta_ref.jpg" alt="Referencia: Meme usado como inspiración" loading="lazy"><span class="stamp">RESULTADO</span></div>
-      <div class="thumb-body"><h3>Teorías de Deltarune</h3><p class="kind">Miniatura · video de análisis</p><p>Adapté el meme del “tablero de conspiración” al universo del juego: corcho, hilo rojo, tipografía pixelada y un llamado de atención que guía la mirada.</p><ul class="chips"><li>Blender</li><li>Photoshop / Affinity</li><li>Concepto</li></ul><div class="refrow"><button type="button" class="btn98 refbtn" aria-pressed="false" data-target="th-delta">Ver referencia</button><span class="refnote">Meme usado como inspiración</span></div></div>
+      <div class="sunken shot compare" id="th-delta"><img class="res" src="media/delta.jpg" alt="Miniatura: Teorías de Deltarune" loading="lazy"><img class="ref" src="media/delta_ref.jpg" alt="Referencia: Meme usado como inspiración" loading="lazy"><span class="stamp ref">REFERENCIA</span><span class="stamp">RESULTADO</span><span class="bar" aria-hidden="true"><span class="grip">&lt;&gt;</span></span><input type="range" min="0" max="100" value="50" aria-label="Comparar referencia y resultado"></div>
+      <div class="thumb-body"><h3>Teorías de Deltarune</h3><p class="kind">Miniatura · video de análisis</p><p>Adapté el meme del “tablero de conspiración” al universo del juego: corcho, hilo rojo, tipografía pixelada y un llamado de atención que guía la mirada.</p><ul class="chips"><li>Blender</li><li>Photoshop / Affinity</li><li>Concepto</li></ul><div class="refrow"><span class="hint">Arrastra para comparar ·</span><span class="refnote">Meme usado como inspiración</span></div></div>
     </article>
 <article class="thumb">
-      <div class="sunken shot" id="th-mario"><img class="res" src="media/mario.jpg" alt="Miniatura: Super Mario Bros. Wonder" loading="lazy"><img class="ref" src="media/mario_ref.jpg" alt="Referencia: Key art oficial" loading="lazy"><span class="stamp">RESULTADO</span></div>
-      <div class="thumb-body"><h3>Super Mario Bros. Wonder</h3><p class="kind">Miniatura · transmisión en colaboración</p><p>Integración de personajes en el key art oficial respetando iluminación, contorno y estilo, y limpieza de la composición quitando el sello de premio.</p><ul class="chips"><li>Photoshop / Affinity</li><li>Integración</li></ul><div class="refrow"><button type="button" class="btn98 refbtn" aria-pressed="false" data-target="th-mario">Ver referencia</button><span class="refnote">Key art oficial</span></div></div>
+      <div class="sunken shot compare" id="th-mario"><img class="res" src="media/mario.jpg" alt="Miniatura: Super Mario Bros. Wonder" loading="lazy"><img class="ref" src="media/mario_ref.jpg" alt="Referencia: Key art oficial" loading="lazy"><span class="stamp ref">REFERENCIA</span><span class="stamp">RESULTADO</span><span class="bar" aria-hidden="true"><span class="grip">&lt;&gt;</span></span><input type="range" min="0" max="100" value="50" aria-label="Comparar referencia y resultado"></div>
+      <div class="thumb-body"><h3>Super Mario Bros. Wonder</h3><p class="kind">Miniatura · transmisión en colaboración</p><p>Integración de personajes en el key art oficial respetando iluminación, contorno y estilo, y limpieza de la composición quitando el sello de premio.</p><ul class="chips"><li>Photoshop / Affinity</li><li>Integración</li></ul><div class="refrow"><span class="hint">Arrastra para comparar ·</span><span class="refnote">Key art oficial</span></div></div>
     </article>
 <article class="thumb">
       <div class="sunken shot" id="th-fav"><img class="res" src="media/fav.jpg" alt="Miniatura: Mi juego favorito de cada año" loading="lazy"><span class="stamp">RESULTADO</span></div>
@@ -334,14 +341,14 @@ p{margin:0}
 
 <script>
 (function(){
-  // Reference toggles: swap the large image between result and original
-  document.querySelectorAll('.refbtn').forEach(function(b){
-    b.addEventListener('click',function(){
-      var s=document.getElementById(b.dataset.target), on=b.getAttribute('aria-pressed')!=='true';
-      b.setAttribute('aria-pressed',on);s.classList.toggle('showref',on);
-      s.querySelector('.stamp').textContent=on?'REFERENCIA':'RESULTADO';
-      b.textContent=on?'Ver resultado':'Ver referencia';
-    });
+  // Before/after sliders: pointer drag anywhere on the image, keyboard arrows through the hidden range input
+  document.querySelectorAll('.compare').forEach(function(c){
+    var r=c.querySelector('input');
+    function set(v){v=Math.max(0,Math.min(100,v));c.style.setProperty('--pos',v+'%');r.value=v;}
+    function at(e){var b=c.getBoundingClientRect();set((e.clientX-b.left)/b.width*100);}
+    c.addEventListener('pointerdown',function(e){c.setPointerCapture(e.pointerId);at(e);r.focus({preventScroll:true});});
+    c.addEventListener('pointermove',function(e){if(c.hasPointerCapture(e.pointerId))at(e);});
+    r.addEventListener('input',function(){set(+r.value);});
   });
 
   // Widget previews: decode each standalone preview and load it into the stage iframe
