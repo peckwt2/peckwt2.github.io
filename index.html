@@ -112,7 +112,7 @@ p{margin:0}
 /* Video + tournament */
 .media{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
 .player{aspect-ratio:16/9;max-width:100%}
-.player video{width:100%;height:100%;display:block;background:#000}
+.player video,.player iframe{width:100%;height:100%;display:block;background:#000;border:0}
 .media .body p{font-size:14.5px;color:var(--ink-soft);margin-bottom:10px}
 .note{font-size:12.5px !important;font-style:italic}
 .clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:16px}
@@ -279,9 +279,18 @@ p{margin:0}
               <ul class="chips"><li>Premiere Pro</li><li>Recorte de stream</li><li>Subtítulos</li><li>Memes y SFX</li></ul>
             </div>
           </div>
+          <div class="clip">
+            <div class="sunken player vert"><iframe src="https://www.youtube-nocookie.com/embed/EbS6mJVyTIk" title="Clip de Yun: you thought I was button mashing??" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+            <div class="body">
+              <h3>“You thought I was button mashing??” · Yun</h3>
+              <p class="kind">Clip vertical · 0:20 · 9:16 · YouTube Shorts</p>
+              <p>Una pelea rápida con el gameplay arriba y el avatar de Yun abajo: los subtítulos preparan el chiste del “button mashing”, un meme insertado lo exagera y la pantalla de resultados hace de remate, con cierre de redes de la streamer.</p>
+              <ul class="chips"><li>Recorte de stream</li><li>Subtítulos</li><li>Memes</li><li>Tarjeta final</li></ul>
+            </div>
+          </div>
         </div>
       </div>
-      <div class="status" aria-hidden="true"><span>2 clips</span><span>720 × 1280</span></div>
+      <div class="status" aria-hidden="true"><span>3 clips</span><span>720 × 1280</span></div>
     </section>
 
     <section class="win" id="torneo" aria-labelledby="t-cvt">
